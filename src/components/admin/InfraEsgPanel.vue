@@ -82,7 +82,7 @@ function liveKg(accumKg: number, gPerHour: number): string {
 }
 // 누적 충전 횟수 스냅샷 + 시간당 충전 환산(회/h) × 경과시간 = 실시간 누적 충전 횟수.
 function liveCharge(accumCharge: number, chargePerHour: number): string {
-  return (accumCharge + chargePerHour * hoursSinceComputed.value).toFixed(4)
+  return Math.round(accumCharge + chargePerHour * hoursSinceComputed.value).toString()
 }
 function actionLabel(action: string): string {
   return action === 'OPTIMIZE' ? 'Optimize' : 'Keep'
